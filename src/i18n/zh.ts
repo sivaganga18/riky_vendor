@@ -41,6 +41,8 @@ export default {
     send: '发送验证邮件',
     sending: '发送中…',
     footerSignin: '已经有账号？立即登录',
+    footerSigninPrefix: '已经有账号？',
+    footerSigninLink: '立即登录',
     requiredStar: '*',
     // china block
     cnNotice: '从中国销售到英国市场',

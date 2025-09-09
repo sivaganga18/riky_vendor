@@ -110,6 +110,23 @@ export function validateRegister(
   return base as RegisterFormErrors;
 }
 
+// Login validation
+export type LoginFormValues = { email: string; password: string; remember: boolean };
+export type LoginFormErrors = Partial<Record<keyof LoginFormValues, string>>;
+
+export function validateLogin(values: LoginFormValues, t?: (key: string) => string): LoginFormErrors {
+  const M = {
+    emailRequired: t ? t('errors.emailRequired') : 'Email is required',
+    invalidEmail: t ? t('errors.invalidEmail') : 'Enter a valid email',
+    passwordRequired: t ? t('errors.passwordRequired') : 'Password is required',
+    passwordMin6: t ? t('errors.passwordMin6') : 'Must be at least 6 characters',
+  } as const;
+  return validateWithSchema(values, {
+    email: [required(M.emailRequired), (v) => (email()(v) ? M.invalidEmail : undefined)],
+    password: [required(M.passwordRequired), (v) => (minLength(6)(v) ? M.passwordMin6 : undefined)],
+  }) as LoginFormErrors;
+}
+
 export default {
   required,
   email,

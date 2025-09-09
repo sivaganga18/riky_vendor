@@ -1,9 +1,17 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { TextField, Dropdown, Icon, GetIcon, ModalWebView } from '../../common';
+import {
+  TextField,
+  Dropdown,
+  Icon,
+  GetIcon,
+  ModalWebView,
+  Button,
+} from '../../common';
 import Checkbox from '../../common/Checkbox';
 import { colors, Custompadding } from '../../../stylesheet/styles';
 import { useI18n } from '../../../i18n';
+import { useNavigation } from '@react-navigation/native';
 
 export type RegisterFormValues = {
   location: string;
@@ -39,11 +47,16 @@ export default function RegisterForm({
   submitting,
 }: RegisterFormProps) {
   const { t, setLocale } = useI18n();
-  const [webOpen, setWebOpen] = React.useState<null | { url: string; title: string }>(null);
+  const navigation = useNavigation<any>();
+  const [webOpen, setWebOpen] = React.useState<null | {
+    url: string;
+    title: string;
+  }>(null);
   const openWeb = (url: string, title: string) => setWebOpen({ url, title });
   const closeWeb = () => setWebOpen(null);
 
-  const isNonEmpty = (s?: string) => typeof s === 'string' && s.trim().length > 0;
+  const isNonEmpty = (s?: string) =>
+    typeof s === 'string' && s.trim().length > 0;
   const requiresPrefLang = values.location === 'cn';
   const canSubmit =
     isNonEmpty(values.location) &&
@@ -164,13 +177,25 @@ export default function RegisterForm({
           checked={values.agree}
           onChange={v => onChange('agree', v)}
           label={
-            <Text style={{ color: colors.textColor, fontSize: 12, lineHeight: 16 }}>
+            <Text
+              style={{ color: colors.textColor, fontSize: 12, lineHeight: 16 }}
+            >
               {t('form.agreePrefix')}{' '}
-              <Text onPress={() => openWeb('https://example.com/terms', t('form.terms'))} style={{ color: colors.primaryColor }}>
+              <Text
+                onPress={() =>
+                  openWeb('https://example.com/terms', t('form.terms'))
+                }
+                style={{ color: colors.primaryColor }}
+              >
                 {t('form.terms')}
               </Text>{' '}
               {t('form.and')}{' '}
-              <Text onPress={() => openWeb('https://example.com/privacy', t('form.privacy'))} style={{ color: colors.secondaryColor }}>
+              <Text
+                onPress={() =>
+                  openWeb('https://example.com/privacy', t('form.privacy'))
+                }
+                style={{ color: colors.secondaryColor }}
+              >
                 {t('form.privacy')}
               </Text>
               {t('form.agreeSuffix')}
@@ -180,23 +205,26 @@ export default function RegisterForm({
         {errors.agree ? <Text style={styles.error}>{errors.agree}</Text> : null}
       </View>
 
-      <Pressable
+      <Button
+        title={submitting ? t('form.sending') : t('form.send')}
         onPress={onSubmit}
-        style={({ pressed }) => [
-          styles.cta,
-          (!canSubmit || submitting) && { opacity: 0.5 },
-          pressed && canSubmit && { opacity: 0.95 },
-        ]}
-        disabled={submitting || !canSubmit}
-        accessibilityRole="button"
-        accessibilityState={{ disabled: submitting || !canSubmit }}
-      >
-        <Text style={styles.ctaText}>
-          {submitting ? t('form.sending') : t('form.send')}
-        </Text>
-      </Pressable>
+        loading={submitting}
+        disabled={!canSubmit}
+      />
 
-      <Text style={styles.footerText}>{t('form.footerSignin')}</Text>
+      <Text style={styles.footerText}>
+        <Text style={{ color: colors.secondaryTextColor }}>
+          {t('form.footerSigninPrefix') + ' '}
+        </Text>
+        <Text
+          onPress={() =>
+            navigation.reset({ index: 0, routes: [{ name: 'Login' }] })
+          }
+          style={{ color: colors.secondaryColor, fontWeight: '600' }}
+        >
+          {t('form.footerSigninLink')}
+        </Text>
+      </Text>
 
       <ModalWebView
         visible={!!webOpen}
@@ -248,24 +276,7 @@ const styles = StyleSheet.create({
   gap: {
     width: 16,
   },
-  cta: {
-    marginTop: 16,
-    backgroundColor: colors.primaryColor,
-    borderRadius: 12,
-    height: 48,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 2,
-  },
-  ctaText: {
-    color: '#FFF',
-    fontWeight: '700',
-    fontSize: 15,
-  },
+
   error: {
     marginTop: 4,
     color: '#DC2626',

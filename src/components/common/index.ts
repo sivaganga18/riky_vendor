@@ -8,3 +8,5 @@ export type {DropdownProps, DropdownItem} from './Dropdown';
 export {default as Icon} from './Icon';
 export {GetIcon} from './Icon';
 export {default as ModalWebView} from './ModalWebView';
+export {default as Button} from './Button';
+export type {ButtonProps} from './Button';

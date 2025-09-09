@@ -41,6 +41,8 @@ export default {
     send: 'Send Verification Email',
     sending: 'Sending…',
     footerSignin: 'Already have an account? Sign in here',
+    footerSigninPrefix: 'Already have an account?',
+    footerSigninLink: 'Sign in here',
     requiredStar: '*',
     // china block
     cnNotice: 'Selling to UK Market from China',
