@@ -1,0 +1,38 @@
+import { Dimensions, Platform, StatusBar } from 'react-native';
+
+const X_WIDTH = 375;
+const X_HEIGHT = 812;
+
+const XSMAX_WIDTH = 414;
+const XSMAX_HEIGHT = 896;
+
+const {height: W_HEIGHT, width: W_WIDTH} = Dimensions.get('window');
+
+let isIPhoneX = false;
+
+if (Platform.OS === 'ios' && !Platform.isPad && !Platform.isTV) {
+  isIPhoneX =
+    (W_WIDTH === X_WIDTH && W_HEIGHT === X_HEIGHT) ||
+    (W_WIDTH === XSMAX_WIDTH && W_HEIGHT === XSMAX_HEIGHT);
+}
+
+export function getStatusBarHeight(skipAndroid: boolean = false): number {
+  if (Platform.OS === 'ios') {
+    return isIPhoneX ? 44 : 20;
+  }
+
+  if (skipAndroid) {
+    return 0;
+  }
+
+  return StatusBar.currentHeight ?? 0;
+}
+
+export const IS_IPHONE_X: boolean = isIPhoneX;
+export const STATUS_BAR_HEIGHT: number = getStatusBarHeight();
+
+export default {
+  getStatusBarHeight,
+  IS_IPHONE_X,
+  STATUS_BAR_HEIGHT,
+};
