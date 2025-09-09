@@ -6,6 +6,7 @@ import DetailsScreen from '../components/screen/DetailsScreen';
 import SplashScreen from '../components/screen/SplashScreen';
 import RegisterScreen from '../components/screen/RegisterScreen';
 import LoginScreen from '../components/screen/LoginScreen';
+import EmailVerificationScreen from '../components/screen/EmailVerificationScreen';
 import { colors } from '../stylesheet/styles';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Platform, View } from 'react-native';
@@ -14,6 +15,7 @@ export type RootStackParamList = {
   Splash: undefined;
   Register: undefined;
   Login: undefined;
+  EmailVerification: { email: string } | undefined;
   Home: undefined;
   Details: { id?: string } | undefined;
 };
@@ -48,6 +50,17 @@ export default function AppNavigator() {
           <Stack.Screen name="Splash" component={SplashScreen} />
           <Stack.Screen name="Register" component={RegisterScreen} />
           <Stack.Screen name="Login" component={LoginScreen} />
+          <Stack.Screen
+            name="EmailVerification"
+            component={({ route, navigation }: any) => (
+              <EmailVerificationScreen
+                email={route?.params?.email ?? ''}
+                onVerify={async () => {}}
+                onResend={async () => {}}
+                onBack={() => navigation.goBack()}
+              />
+            )}
+          />
           <Stack.Screen name="Home" component={HomeScreen} />
           <Stack.Screen name="Details" component={DetailsScreen} />
         </Stack.Navigator>
